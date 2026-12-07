@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Стоматология в Якутске — бережно и честно</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body class="min-h-screen antialiased">
+    <header class="fixed inset-x-0 top-0 z-50 px-4 py-4 md:px-8">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
+            <a href="#top" aria-label="На главную" class="liquid-glass flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-semibold">Д</a>
+            <nav aria-label="Основная навигация" class="liquid-glass hidden items-center gap-1 rounded-full p-1.5 md:flex">
+                <a href="#directions" class="rounded-full px-4 py-2 text-sm text-white/80 transition hover:bg-white/10 hover:text-white">Направления</a>
+                <a href="#before-after" class="rounded-full px-4 py-2 text-sm text-white/80 transition hover:bg-white/10 hover:text-white">До и После</a>
+                <a href="#doctors" class="rounded-full px-4 py-2 text-sm text-white/80 transition hover:bg-white/10 hover:text-white">Врачи</a>
+                <a href="#booking" class="rounded-full px-4 py-2 text-sm text-white/80 transition hover:bg-white/10 hover:text-white">Онлайн-запись</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button type="button" class="liquid-glass relative hidden items-center gap-2 rounded-full px-4 py-3 text-sm sm:flex" aria-label="Админ-панель">
+                    <i data-lucide="layout-dashboard" class="h-4 w-4"></i>
+                    <span>Админ-панель</span>
+                    <span id="adminBadge" class="hidden min-w-5 rounded-full bg-white px-1.5 text-center text-xs font-semibold text-black">0</span>
+                </button>
+                <button id="openQuickModalBtn" type="button" class="rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:bg-white/85">Запись в 1 клик</button>
+            </div>
+        </div>
+    </header>
+    <aside id="patientReminderBanner" class="liquid-glass-strong fixed bottom-4 left-4 right-4 z-50 mx-auto hidden max-w-5xl rounded-2xl p-4 md:bottom-6 md:flex md:items-center md:justify-between md:gap-6" aria-label="Напоминание о записи" hidden>
+        <div class="flex items-start gap-3">
+            <i data-lucide="bell-ring" class="mt-1 h-5 w-5 shrink-0 text-white"></i>
+            <div>
+                <p class="font-medium">Напоминание о вашей записи</p>
+                <p id="reminderText" class="mt-1 text-sm text-white/60">Сохраните талон, чтобы не пропустить визит.</p>
+            </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 md:mt-0">
+            <button id="testPushBtn" type="button" class="rounded-full border border-white/20 px-4 py-2 text-sm transition hover:bg-white/10">Тест push-уведомления</button>
+            <button id="downloadIcsBtn" type="button" class="rounded-full border border-white/20 px-4 py-2 text-sm transition hover:bg-white/10">В календарь (.ics)</button>
+            <button id="whatsappTicketBtn" type="button" class="rounded-full border border-white/20 px-4 py-2 text-sm transition hover:bg-white/10">Сохранить в WhatsApp</button>
+        </div>
+    </aside>
+    <main id="top">
+
+        <section aria-labelledby="hero-title" class="hero relative flex min-h-[760px] items-end overflow-hidden bg-cover bg-center px-5 pb-12 pt-32 md:min-h-screen md:px-10 md:pb-20">
+            <div class="relative z-10 mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-end">
+                <div class="max-w-3xl">
+                    <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-sm text-white/85 backdrop-blur-md">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                        Открыта запись на приём <span aria-hidden="true">•</span> Якутск
+                    </p>
+                    <h1 id="hero-title" class="blur-text max-w-4xl text-5xl font-medium leading-[0.98] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">Бережная стоматология с честной ценой до приёма</h1>
+                    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+                        <button id="heroQuickBookingBtn" type="button" class="rounded-full bg-white px-7 py-4 font-semibold text-black transition hover:bg-white/85">Записаться в 1 клик</button>
+                        <a href="#directions" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-black/20 px-7 py-4 font-medium backdrop-blur-md transition hover:bg-white/10">Выбрать услугу и время <i data-lucide="arrow-down-right" class="h-4 w-4"></i></a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 lg:grid-cols-1">
+                    <article class="liquid-glass rounded-3xl p-5 md:p-6"><p class="text-3xl font-medium md:text-4xl">0 ₽</p><p class="mt-2 text-sm leading-snug text-white/65">Первичный осмотр и снимок</p></article>
+                    <article class="liquid-glass rounded-3xl p-5 md:p-6"><p class="text-3xl font-medium md:text-4xl">4.9 <span class="text-amber-300">★</span></p><p class="mt-2 text-sm leading-snug text-white/65">Рейтинг пациентов в 2ГИС</p></article>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 z-10 border-t border-white/10 bg-black/25 px-5 py-4 backdrop-blur-sm md:px-10">
+                <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 text-xs tracking-wide text-white/60 md:text-sm">
+                    <span>Заботимся о вашей улыбке</span><span>План лечения до начала работы</span><span>Комфортно и без спешки</span><span>Якутск</span>
+                </div>
+            </div>
+        </section>
+        <section id="directions" aria-labelledby="directions-title" class="relative overflow-hidden px-5 py-24 md:px-10 md:py-32">
+            <video class="directions-video" autoplay muted loop playsinline preload="auto" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_093722_ccfc7ebf-182f-419f-8a62-2dc02db7dd9d.mp4" aria-hidden="true"></video>
+            <div class="directions-overlay"></div>
+            <div class="relative z-10 mx-auto max-w-7xl">
+                <div class="mb-12 max-w-3xl md:mb-16">
+                    <p class="mb-4 text-sm uppercase tracking-[0.22em] text-white/55">Направления и цены</p>
+                    <h2 id="directions-title" class="text-4xl font-medium leading-tight tracking-tight sm:text-5xl md:text-7xl">Эстетика и здоровье, <span class="font-serif-italic font-normal">от начала до улыбки</span></h2>
+                </div>
+                <div class="grid gap-4 md:grid-cols-3">
+                    <article class="liquid-glass flex min-h-[320px] flex-col rounded-[2rem] p-6 md:p-8">
+                        <div class="flex items-start justify-between gap-4"><h3 class="max-w-[220px] text-2xl font-medium">Терапия и гигиена</h3><i data-lucide="sparkles" class="h-5 w-5 text-white/55"></i></div>
+                        <div class="mt-8 space-y-4"><div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3"><span class="text-white/65">Чистка</span><span class="font-medium">4 500 ₽</span></div><div class="flex items-center justify-between gap-4"><span class="text-white/65">Кариес</span><span class="font-medium">5 500 ₽</span></div></div>
+                        <button type="button" class="mt-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm transition hover:bg-white/10" data-service="Терапия и гигиена">Выбрать услугу <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
+                    </article>
+                    <article class="liquid-glass flex min-h-[320px] flex-col rounded-[2rem] p-6 md:p-8">
+                        <div class="flex items-start justify-between gap-4"><h3 class="max-w-[220px] text-2xl font-medium">Ортодонтия и брекеты</h3><i data-lucide="align-center" class="h-5 w-5 text-white/55"></i></div>
+                        <div class="mt-8 space-y-4"><div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3"><span class="text-white/65">Брекеты</span><span class="font-medium">38 000 ₽</span></div></div>
+                        <button type="button" class="mt-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm transition hover:bg-white/10" data-service="Ортодонтия и брекеты">Выбрать услугу <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
+                    </article>
+                    <article class="liquid-glass flex min-h-[320px] flex-col rounded-[2rem] p-6 md:p-8">
+                        <div class="flex items-start justify-between gap-4"><h3 class="max-w-[220px] text-2xl font-medium">Эстетика и отбеливание</h3><i data-lucide="smile" class="h-5 w-5 text-white/55"></i></div>
+                        <div class="mt-8 space-y-4"><div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3"><span class="text-white/65">Отбеливание</span><span class="font-medium">14 000 ₽</span></div><div class="flex items-center justify-between gap-4"><span class="text-white/65">Консультация</span><span class="font-medium">0 ₽</span></div></div>
+                        <button type="button" class="mt-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm transition hover:bg-white/10" data-service="Эстетика и отбеливание">Выбрать услугу <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="before-after" class="px-5 py-24 md:px-10 md:py-32">
+            <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center">
+                <div>
+                    <p class="mb-4 text-sm uppercase tracking-[0.22em] text-white/55">Истории улыбок</p>
+                    <h2 class="text-4xl font-medium tracking-tight sm:text-5xl md:text-6xl">Результаты: <span class="font-serif-italic">До и После</span></h2>
+                    <p class="mt-5 max-w-lg leading-relaxed text-white/60">Сравните результат лечения. Каждая улыбка и план лечения индивидуальны.</p>
+                </div>
+                <div id="compareFrame" class="relative mx-auto aspect-[4/3] w-full max-w-2xl overflow-hidden rounded-[2rem] bg-white/5">
+                    <img src="images/smile.jpg" alt="Результат лечения зубов — после" class="absolute inset-0 h-full w-full object-cover" style="filter: brightness(1.07) contrast(1.05);">
+                    <div id="compareBeforeLayer" class="absolute inset-0 w-1/2 overflow-hidden"><img src="images/smile.jpg" alt="Результат лечения зубов — до" class="absolute inset-0 h-full w-[200%] max-w-none object-cover" style="filter: sepia(0.45) saturate(1.3) brightness(0.9);"></div>
+                    <span class="absolute left-4 top-4 z-10 rounded-full bg-black/60 px-4 py-2 text-xs font-semibold tracking-wider">ДО</span>
+                    <span class="absolute right-4 top-4 z-10 rounded-full bg-black/60 px-4 py-2 text-xs font-semibold tracking-wider">ПОСЛЕ</span>
+                    <div id="compareHandle" class="pointer-events-none absolute inset-y-0 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center" aria-hidden="true"><span class="absolute inset-y-0 w-0.5 bg-white shadow-lg"></span><span class="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/70 bg-white text-sm font-semibold text-black shadow-xl">&lt; &gt;</span></div>
+                    <input type="range" id="compareSlider" min="0" max="100" value="50" aria-label="Сравнить результат до и после" class="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0">
+                </div>
+            </div>
+        </section>
+        <section id="doctors" class="px-5 py-24 md:px-10 md:py-32">
+            <div class="mx-auto max-w-7xl">
+                <p class="mb-4 text-sm uppercase tracking-[0.22em] text-white/55">Команда клиники</p>
+                <h2 class="mb-12 text-4xl font-medium tracking-tight sm:text-5xl md:text-6xl">Врачи клиники</h2>
+                <div class="grid gap-5 md:grid-cols-3">
+                    <article class="liquid-glass overflow-hidden rounded-[2rem]"><img src="images/doc1.jpg" alt="Врач стоматолог клиники" class="h-72 w-full object-cover"><div class="p-6"><h3 class="text-2xl font-medium">Дмитрий Соколов</h3><p class="mt-2 text-white/60">Врач-терапевт</p><p class="mt-3 text-sm text-white/45">Стаж 11 лет</p><a href="#booking" class="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm hover:bg-white/10">Записаться к врачу</a></div></article>
+                    <article class="liquid-glass overflow-hidden rounded-[2rem]"><img src="images/doc2.jpg" alt="Врач ортодонт клиники" class="h-72 w-full object-cover"><div class="p-6"><h3 class="text-2xl font-medium">Елена Морозова</h3><p class="mt-2 text-white/60">Врач-ортодонт</p><p class="mt-3 text-sm text-white/45">Стаж 9 лет</p><a href="#booking" class="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm hover:bg-white/10">Записаться к врачу</a></div></article>
+                    <article class="liquid-glass overflow-hidden rounded-[2rem]"><img src="images/doc3.jpg" alt="Врач стоматолог клиники" class="h-72 w-full object-cover"><div class="p-6"><h3 class="text-2xl font-medium">Артём Лебедев</h3><p class="mt-2 text-white/60">Стоматолог-гигиенист</p><p class="mt-3 text-sm text-white/45">Стаж 8 лет</p><a href="#booking" class="mt-6 inline-flex rounded-full border border-white/20 px-5 py-3 text-sm hover:bg-white/10">Записаться к врачу</a></div></article>
+                </div>
+            </div>
+        </section>
+        <section id="booking" class="px-5 py-24 md:px-10 md:py-32">
+            <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+                <div><p class="mb-4 text-sm uppercase tracking-[0.22em] text-white/55">Выберите удобное время</p><h2 class="text-4xl font-medium tracking-tight sm:text-5xl md:text-6xl">Онлайн-запись на приём</h2><p class="mt-5 text-white/60">Оставьте контакты, и мы подтвердим вашу запись.</p></div>
+                <form id="bookingForm" class="liquid-glass-strong rounded-[2rem] p-6 md:p-9">
+                    <div class="grid gap-5 sm:grid-cols-2">
+                        <label class="block text-sm text-white/70">Услуга<select name="service" required class="mt-2 w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-white"><option value="">Выберите услугу</option><option>Терапия и гигиена</option><option>Ортодонтия и брекеты</option><option>Эстетика и отбеливание</option></select></label>
+                        <label class="block text-sm text-white/70">Врач<select name="doctor" required class="mt-2 w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-white"><option value="">Любой врач</option><option>Дмитрий Соколов</option><option>Елена Морозова</option><option>Артём Лебедев</option></select></label>
+                        <label class="block text-sm text-white/70 sm:col-span-2">Дата<input id="bookingDate" name="date" type="date" required class="mt-2 w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-white"></label>
+                    </div>
+                    <fieldset class="mt-6"><legend class="mb-3 text-sm text-white/70">Время</legend><div id="timeSlots" class="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                        <button type="button" class="time-slot rounded-xl border border-white/20 px-3 py-3 text-sm hover:bg-white/10" data-time="10:00">10:00</button><button type="button" class="time-slot rounded-xl border border-white/20 px-3 py-3 text-sm hover:bg-white/10" data-time="11:30">11:30</button><button type="button" class="time-slot rounded-xl border border-white/20 px-3 py-3 text-sm hover:bg-white/10" data-time="13:00">13:00</button><button type="button" class="time-slot rounded-xl border border-white/20 px-3 py-3 text-sm hover:bg-white/10" data-time="15:00">15:00</button><button type="button" class="time-slot rounded-xl border border-white/20 px-3 py-3 text-sm hover:bg-white/10" data-time="16:30">16:30</button><button type="button" class="time-slot rounded-xl border border-white/20 px-3 py-3 text-sm hover:bg-white/10" data-time="18:00">18:00</button>
+                    </div><input type="hidden" name="time" id="selectedTime" required></fieldset>
+                    <div class="mt-6 grid gap-5 sm:grid-cols-2"><label class="block text-sm text-white/70">Имя<input name="name" type="text" required class="mt-2 w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-white" placeholder="Ваше имя"></label><label class="block text-sm text-white/70">Телефон<input name="phone" type="tel" required class="mt-2 w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-white" placeholder="+7 (___) ___-__-__"></label></div>
+                    <label class="mt-6 flex items-start gap-3 text-sm leading-relaxed text-white/60"><input type="checkbox" name="consent" required class="mt-1 h-4 w-4 accent-white"><span>Я даю согласие на обработку персональных данных в соответствии с <a href="#privacy" class="open-privacy underline">Политикой конфиденциальности</a></span></label>
+                    <button type="submit" class="mt-7 w-full rounded-full bg-white px-6 py-4 font-semibold text-black hover:bg-white/85">Записаться</button>
+                </form>
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <div id="quickModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 p-5" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle">
+        <form class="liquid-glass-strong relative w-full max-w-lg rounded-[2rem] p-6 md:p-9" id="quickBookingForm">
+            <button type="button" class="close-modal absolute right-5 top-5 rounded-full p-2 text-white/60 hover:bg-white/10" aria-label="Закрыть">✕</button>
+            <p class="text-sm uppercase tracking-[0.22em] text-white/55">Быстрая запись</p><h2 id="quickModalTitle" class="mt-3 text-3xl font-medium">Запись в 1 клик</h2>
+            <div class="mt-6 space-y-4"><input name="name" type="text" required placeholder="Ваше имя" class="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-white"><input name="phone" type="tel" required placeholder="Телефон" class="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-white"></div>
+            <label class="mt-5 flex items-start gap-3 text-sm leading-relaxed text-white/60"><input type="checkbox" name="consent" required class="mt-1 h-4 w-4 accent-white"><span>Я даю согласие на обработку персональных данных в соответствии с <a href="#privacy" class="open-privacy underline">Политикой конфиденциальности</a></span></label>
+            <button type="submit" class="mt-6 w-full rounded-full bg-white px-6 py-4 font-semibold text-black">Отправить заявку</button>
+        </form>
+    </div>
+    <button id="chatToggleBtn" type="button" class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-2xl" aria-label="Открыть чат"><i data-lucide="message-circle" class="h-6 w-6"></i></button>
+    <section id="chatWindow" class="liquid-glass-strong fixed bottom-24 right-5 z-50 hidden w-[min(360px,calc(100vw-2.5rem))] rounded-3xl p-5" aria-label="Чат ИИ-консультанта">
+        <div class="flex items-center justify-between"><div><p class="font-medium">ИИ-консультант</p><p class="text-xs text-white/50">Онлайн, ответит на вопросы</p></div><button id="closeChatBtn" type="button" class="text-white/50" aria-label="Закрыть чат">✕</button></div>
+        <div id="chatMessages" class="mt-5 rounded-2xl bg-white/5 p-4 text-sm text-white/75">Здравствуйте! Подскажу по услугам и помогу выбрать время для записи.</div>
+        <div class="mt-5 grid gap-2"><button type="button" class="chat-question rounded-xl border border-white/15 px-3 py-2 text-left text-sm hover:bg-white/10" data-question="Какие услуги вы оказываете?">Какие услуги вы оказываете?</button><button type="button" class="chat-question rounded-xl border border-white/15 px-3 py-2 text-left text-sm hover:bg-white/10" data-question="Сколько стоит первичный осмотр?">Сколько стоит первичный осмотр?</button><button type="button" class="chat-question rounded-xl border border-white/15 px-3 py-2 text-left text-sm hover:bg-white/10" data-question="Как выбрать врача?">Как выбрать врача?</button><button type="button" class="chat-question rounded-xl border border-white/15 px-3 py-2 text-left text-sm hover:bg-white/10" data-question="Какие есть свободные даты?">Какие есть свободные даты?</button></div>
+        <button id="transferToBookingBtn" type="button" class="mt-4 w-full rounded-xl bg-white px-4 py-3 text-sm font-semibold text-black">Перенести в запись</button>
+
+
+    </section>
+    <section id="adminView" class="fixed inset-0 z-[60] hidden overflow-y-auto bg-black px-5 py-24 md:px-10" aria-labelledby="adminTitle"><div class="mx-auto max-w-5xl"><button type="button" class="close-admin mb-8 rounded-full border border-white/20 px-5 py-3 text-sm">← Вернуться на сайт</button><h2 id="adminTitle" class="text-5xl font-medium">Админ-панель</h2><div id="adminStats" class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div><div id="adminBookings" class="mt-6 space-y-3"></div></div></section>
+    <section id="privacyView" class="fixed inset-0 z-[60] hidden overflow-y-auto bg-black px-5 py-24 md:px-10" aria-labelledby="privacyTitle"><div class="mx-auto max-w-3xl"><button type="button" class="close-privacy mb-8 rounded-full border border-white/20 px-5 py-3 text-sm">← Вернуться на сайт</button><h2 id="privacyTitle" class="text-5xl font-medium">Политика конфиденциальности</h2><div class="mt-8 space-y-5 leading-relaxed text-white/70"><p>Настоящая политика действует в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p><p>Клиника обрабатывает имя, номер телефона и сведения о записи только для связи с пациентом, подтверждения визита и оказания услуг.</p><p>Данные хранятся в течение срока, необходимого для указанных целей, и не передаются третьим лицам без законного основания или согласия пациента.</p><p>Пациент может отозвать согласие и обратиться по вопросам обработки персональных данных к администрации клиники.</p></div></div></section>
+    <footer class="border-t border-white/10 px-5 py-8 md:px-10"><div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-white/50 sm:flex-row"><span>© 2026 Стоматология «Д» · Якутск</span><a href="#privacy" class="open-privacy underline">Политика конфиденциальности</a></div></footer>
+</body>
+</html>
